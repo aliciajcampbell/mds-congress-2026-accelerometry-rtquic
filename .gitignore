@@ -1,0 +1,17 @@
+# Environments
+.venv/
+env/
+.env
+
+# Python & Jupyter Cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Data & Results (Strict rule: ignore all data by default)
+data/
+results/
