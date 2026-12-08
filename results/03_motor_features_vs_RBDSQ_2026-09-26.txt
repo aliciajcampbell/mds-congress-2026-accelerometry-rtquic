@@ -1,0 +1,10 @@
+
+================================================================================
+MOTOR FEATURES VS RBDSQ TOTAL (CLINICAL COHORT ONLY, SPEARMAN)
+================================================================================
+N=55 patients with complete RBDSQ
+power_skew: rho=0.141, p = .306
+loc_first_min_mag_mean: rho=-0.106, p = .442
+peaks_per_sec_iqr: rho=0.374, p = .005
+med_dur_sec: rho=-0.381, p = .004
+sp_entropy_std: rho=0.082, p = .552

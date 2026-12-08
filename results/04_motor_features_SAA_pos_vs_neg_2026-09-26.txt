@@ -1,0 +1,30 @@
+
+================================================================================
+MOTOR FEATURES: SAA POSITIVE VS NEGATIVE (MANN-WHITNEY U)
+================================================================================
+RBC > 0: RT-QuIC negative higher
+
+--- POWER_SKEW ---
+  POS: n=34, Median[IQR]=3.18 [2.88-4.36]
+  NEG: n=30, Median[IQR]=2.34 [1.87-2.76]
+  U=851.0, p < .001, RBC=-0.669
+
+--- LOC_FIRST_MIN_MAG_MEAN ---
+  POS: n=34, Median[IQR]=0.49 [0.47-0.50]
+  NEG: n=30, Median[IQR]=0.53 [0.51-0.55]
+  U=224.0, p < .001, RBC=0.561
+
+--- PEAKS_PER_SEC_IQR ---
+  POS: n=34, Median[IQR]=0.88 [0.76-0.96]
+  NEG: n=30, Median[IQR]=0.80 [0.73-0.87]
+  U=617.0, p = .152, RBC=-0.210
+
+--- MED_DUR_SEC ---
+  POS: n=34, Median[IQR]=0.93 [0.70-1.22]
+  NEG: n=30, Median[IQR]=1.41 [1.14-1.86]
+  U=203.0, p < .001, RBC=0.602
+
+--- SP_ENTROPY_STD ---
+  POS: n=34, Median[IQR]=0.34 [0.33-0.37]
+  NEG: n=30, Median[IQR]=0.30 [0.29-0.33]
+  U=831.0, p < .001, RBC=-0.629

@@ -1,33 +1,56 @@
-# Association of Accelerometer-Derived Nocturnal Motor Signatures with Clinical Severity and Biological α-Synuclein Status in Isolated REM Sleep Behavior Disorder and Early Parkinson’s Disease
-**MDS Congress 2026**
-
-This repository contains the analytical code and statistical modeling for our research presented at the International Congress of Parkinson's Disease and Movement Disorders (MDS) 2026.
+# Accelerometer-derived nocturnal motor signatures and α-synuclein status in iRBD and early PD
+ 
+Analysis code for:
+ 
+> **Association of Accelerometer-Derived Nocturnal Motor Signatures with α-Synuclein Status in Isolated REM Sleep Behavior Disorder and Early Parkinson's Disease**<br>
+> **A.J. Campbell**, M.H. Nilsson, M. Lindh-Rengifo, K.O. Hauer, T.E. Anijärv, S. Caldera, A. Ticca, P. Parchi, M. Sommerauer, R. Smith, S. Hall, S. Palmqvist, E. Stomrud, A. Nahimi, O. Hansson, N. Mattsson-Carlgren (Lund, Sweden)<br>
+> *2026 International Congress of Parkinson's Disease and Movement Disorders, International Parkinson and Movement Disorder Society (MDS), Seoul, Korea, 4-8 OCT 2026*
+ 
+- [**Published abstract** (LBA10)](IC26-LBAs-LBA10.pdf)
+- [**Presentation slide**](mdscongress26_presentation_campbell.pdf)
 
 ## Overview
-- TBD
-
-## Upstream Processing
-The data in this repository represents the final, aggregated analytical cohort. The raw wearable accelerometry data processing and feature extraction pipelines are maintained in **[accelerometry-irbd-biofindersleep](https://github.com/aliciajcampbell/accelerometry-irbd-biofindersleep)**
-
-## Core Kinematic Features
-The nocturnal motor signatures are derived from five core metrics, classified by their aggregation level (Global vs. Local):
-
-### 1. Whole-night movement intensity distribution (`power_skew`)
-*   **What it is:** This measures the "shape" of your movement intensity across the entire night. A higher skew means the distribution of your movement power has a long tail—essentially, you have bursts of activity that differ significantly from your baseline resting state.
-*   **Global:** Derived from `power_skew` to represent the overall nightly activity profile.
-
-### 2. Variance in spatial complexity (`sp_entropy_std`)
-*   **What it is:** This measures how unpredictable or "complex" your movements are in 3D space. "Entropy" is a measure of disorder; by taking the standard deviation (std), you are measuring how much that complexity fluctuates or varies.
-*   **Local:** Derived from `sp_entropy_std` by aggregating the spatial predictability across all individual movement bouts.
-
-### 3. Median duration of individual movements (`med_dur_sec`)
-*   **What it is:** This is the middle value (median) of the time (in seconds) that each discrete movement bout lasts.
-*   **Local:** Derived from `med_dur_sec` by calculating the median length across all individual movement bouts.
-
-### 4. Mean initial movement magnitude (`loc_first_min_mag_mean`)
-*   **What it is:** When a person starts a movement, this metric looks at the "force" or "size" (magnitude) of the very first part of that movement.
-*   **Local:** Derived from `loc_first_min_mag_mean` by averaging the starting "force" across all individual movement bouts.
-
-### 5. Peak variability within individual movements (`peaks_per_sec_iqr`)
-*   **What it is:** This looks at the number of "peaks" (high-intensity points) inside a movement bout and calculates the Interquartile Range (IQR). It’s a way of saying: "How inconsistent is the intensity inside a single movement?"
-*   **Local:** Derived from `peaks_per_sec_iqr` by aggregating the intensity inconsistency found across all individual movement bouts.
+ 
+Tests whether wrist-worn sleep accelerometry relates to clinical status, RBD symptom burden (RBDSQ) and CSF α-synuclein (α-Syn) status in probable iRBD, early PD and healthy controls from the Swedish [BioFINDER Sleep Study](https://biofinder.se/sleep/).
+ 
+`motor_signature_analysis_MDS.py` aggregates motor features across nights, runs the analyses (comparisons, correlations, LASSO + logistic regression with LOOCV) and produces the abstract and presentation figures. Statistical outputs are written to `results/`.
+ 
+## Data
+ 
+Data are not included because they contain participant-level clinical data from the BioFINDER study. Requests can be made through the [BioFINDER Study](https://biofinder.se).
+ 
+Accelerometry data were processed with **ActiTect** ([REPO](https://github.com/bozeklab/actitect); [Bertram et al., 2026](https://doi.org/10.1038/s41746-026-02738-8)).
+ 
+## Motor features
+ 
+One representative feature was chosen from each of the five RBD-related feature groups identified in [Bertram et al., 2026](https://doi.org/10.1038/s41746-026-02738-8). All are night-level summaries across movement bouts, averaged over nights. Definitions and interpretations are summarised from [Bertram et al., 2026](https://doi.org/10.1038/s41746-026-02738-8).
+ 
+| Variable | Label | Label (abstract version) | Feature group |
+|---|---|---|---|
+| `power_skew` | Power skew | Movement intensity distribution | Movement intensity and variability |
+| `loc_first_min_mag_mean` | Mean autocorrelation lag | Rhythmic consistency of movement | Temporal patterns and rhythmicity |
+| `peaks_per_sec_iqr` | Peaks per second (IQR) | Peak frequency variability | Peak and event structure |
+| `med_dur_sec` | Median duration (s) | Median bout duration | Activity bout durations |
+| `sp_entropy_std` | Spectral entropy (SD) | Spectral complexity variance | Spectral domain and complexity |
+ 
+**Power skew** (`power_skew`)<br>
+Skewness of activity bout power across the night. Higher values indicate a positive skew driven by occasional high-intensity bursts of movement.
+ 
+**Mean autocorrelation lag** (`loc_first_min_mag_mean`)<br>
+Average location (lag) of the first minimum in the autocorrelation of the acceleration magnitude, reflecting the rhythmic consistency of movement. Lower values indicate less homogeneous movement patterns and more irregular rhythmicity.
+ 
+**Peaks per second (IQR)** (`peaks_per_sec_iqr`)<br>
+Interquartile range of the number of peaks per second within activity bouts across the night. Higher values suggest more irregular and fragmented movement.
+ 
+**Median duration (s)** (`med_dur_sec`)<br>
+Median duration of movement bouts within a night, in seconds. Lower values indicate more burst-like movement patterns.
+ 
+**Spectral entropy (SD)** (`sp_entropy_std`)<br>
+Standard deviation of spectral entropy across the night, characterising the variability of the signal's frequency content and complexity. Higher values indicate a broader range of movement frequencies, from slower, controlled actions to faster, jerky movements.
+ 
+## Notes
+ 
+- The code reproduces all statistics in the published abstract and presentation. Feature labels have been updated for clarity (see table above).
+- The abstract describes power skew as a global feature; it is a local feature like the other four.
+- Two of the abstract's feature descriptions (Figure 1A) are simplified: *spectral complexity variance* is the SD of spectral entropy, not the variance of movement frequencies, and *peak frequency variability* is the dispersion of peak rate (peaks per second) across bouts, not within bouts. See above for more accurate definitions.
+- All differences from the published abstract figures are documented with `# NOTE:` comments in `motor_signature_analysis_MDS.py`.

@@ -1,0 +1,6 @@
+
+================================================================================
+OUT-OF-SAMPLE VALIDATION (LOOCV)
+================================================================================
+Features utilized: ['power_skew', 'med_dur_sec', 'sp_entropy_std', 'age']
+LOOCV (out-of-sample) AUC: 0.840

@@ -1,0 +1,30 @@
+
+================================================================================
+MOTOR FEATURES CLINICAL COHORT VS CONTROLS (MANN-WHITNEY U)
+================================================================================
+RBC > 0: patients higher
+
+--- POWER_SKEW ---
+  Patients: n=55, Median[IQR]=3.01 [2.27-3.65]
+  Controls: n=9, Median[IQR]=2.40 [1.74-2.56]
+  U=116.0, p = .011, RBC=0.531
+
+--- LOC_FIRST_MIN_MAG_MEAN ---
+  Patients: n=55, Median[IQR]=0.50 [0.47-0.53]
+  Controls: n=9, Median[IQR]=0.53 [0.51-0.57]
+  U=385.0, p = .008, RBC=-0.556
+
+--- PEAKS_PER_SEC_IQR ---
+  Patients: n=55, Median[IQR]=0.84 [0.76-0.94]
+  Controls: n=9, Median[IQR]=0.78 [0.68-0.83]
+  U=146.0, p = .051, RBC=0.410
+
+--- MED_DUR_SEC ---
+  Patients: n=55, Median[IQR]=1.09 [0.83-1.46]
+  Controls: n=9, Median[IQR]=1.43 [1.37-1.88]
+  U=384.0, p = .009, RBC=-0.552
+
+--- SP_ENTROPY_STD ---
+  Patients: n=55, Median[IQR]=0.33 [0.31-0.35]
+  Controls: n=9, Median[IQR]=0.30 [0.29-0.30]
+  U=81.0, p = .001, RBC=0.673

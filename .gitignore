@@ -14,5 +14,5 @@ Thumbs.db
 
 # Data & Results (Strict rule: ignore all data by default)
 data/
-results/
 archive/
+wip/
